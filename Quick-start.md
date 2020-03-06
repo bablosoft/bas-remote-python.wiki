@@ -4,6 +4,7 @@ At the same time, remember to execute the ```close()``` method after completing 
 
 This project supports the popular Python library ```asyncio```. It means that you can work with the client asynchronously.
 If you prefer synchronous code, you can use methods like ```loop.run_until_complete()``` with coroutine as argument.
+
 You can also put an instance of the event loop in the constructor of ```BasRemoteClient```. But the client can work without it, since by default the loop is obtained from ```asyncio.get_event_loop()```.
 
 ```python
