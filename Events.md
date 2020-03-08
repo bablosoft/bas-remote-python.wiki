@@ -50,5 +50,7 @@ if __name__ == '__main__':
 You can also track message sending using ```client.on('message_sent', callback_function)```:
 ```python
 # Add event handler for outgoing messages.
-client.on('message_sent', callback_function)
+def callback(message):
+    print(f'Message [{message.type_}]: {message.data}')
+client.on('message_sent', callback)
 ```
