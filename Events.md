@@ -9,7 +9,45 @@ To do this, you can add event handler using some options to choose from:
 - Add handler using methods described above as decorators for functions.
 
 ```python
+import asyncio
 
+from bas_remote import BasRemoteClient, Options
+
+
+async def main():
+    client = BasRemoteClient(options=Options(
+        working_dir='../../bas-remote-app',
+        script_name='TestRemoteControl',
+    ))
+
+    def callback1(message):
+        # Retrieve log text.
+        text = message.data
+        # Process only log event.
+        if message.type_ == 'log':
+            # Output text to the console.
+            print(f'[Log] - {text}')
+
+    # Add event handler for log messages.
+    client.on('message_received', callback1)
+
+    def callback2(message):
+        if message.type_ == 'thread_start':
+            print('[Thread] - started')
+        if message.type_ == 'thread_end':
+            print('[Thread] - ended')
+
+    # Add event handler for threads.
+    client.on('message_received', callback2)
+
+    await client.start()
+    # Perform any actions here.
+    await client.close()
+
+
+if __name__ == '__main__':
+    event_loop = asyncio.get_event_loop()
+    event_loop.run_until_complete(main())
 ```
 You can also track message sending using ```client.on('message_sent', callback_function)```:
 ```python
