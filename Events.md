@@ -8,6 +8,7 @@ To do this, you can add event handler using some options to choose from:
 - Add handler using method ```client.on('message_received', callback_function)```.
 - Add handler using methods described above as decorators for functions.
 
+Take a look at the example:
 ```python
 import asyncio
 
