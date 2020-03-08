@@ -16,10 +16,7 @@ from bas_remote import BasRemoteClient, Options
 
 
 async def main():
-    client = BasRemoteClient(options=Options(
-        working_dir='../../bas-remote-app',
-        script_name='TestRemoteControl',
-    ))
+    client = BasRemoteClient(Options(script_name='TestRemoteControl'))
 
     def callback1(message):
         # Retrieve log text.
