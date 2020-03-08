@@ -19,12 +19,10 @@ async def main():
     client = BasRemoteClient(Options(script_name='TestRemoteControl'))
 
     def callback1(message):
-        # Retrieve log text.
-        text = message.data
         # Process only log event.
         if message.type_ == 'log':
             # Output text to the console.
-            print(f'[Log] - {text}')
+            print(f'[Log] - {message.data}')
 
     # Add event handler for log messages.
     client.on('message_received', callback1)
