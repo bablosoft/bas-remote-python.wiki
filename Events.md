@@ -4,8 +4,8 @@ This library uses ```pyee``` - port of NodeJS ```EventEmitter``` with some impro
 You can subscribe to certain events that come from the script. Events can be very different - new messages in the log, notifications about the start and stop of threads and browsers etc. 
 
 To do this, you can add event handler using some options to choose from:
-- Add handler using method ```client.once('message_received', callback_function)```.
-- Add handler using method ```client.on('message_received', callback_function)```.
+- Add handler using method ```client.once('message_received', callback_function)``` (One-time handler).
+- Add handler using method ```client.on('message_received', callback_function)``` (Default handler).
 - Add handler using methods described above as decorators for functions.
 
 Take a look at the example:
