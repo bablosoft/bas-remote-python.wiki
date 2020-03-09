@@ -7,4 +7,4 @@ Using it, you can stop the execution of a running function, get the ID of the th
 
 The ```result()``` method can be used with ```await``` keyword. 
 It will wait for the function to complete and return its result. 
-If the function has already been executed (that is, the method has been called again), the same result will be returned.
+If this method has been called repeatedly and the function has already completed, the same result will be returned.
