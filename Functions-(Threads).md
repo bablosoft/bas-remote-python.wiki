@@ -9,10 +9,10 @@ thread = client.create_thread()
 await thread.run_function('SetProxy', {
     'Proxy': '127.0.0.1:11185',
     'IsSocks5': 'true',
-}).result()
+})
 
 # Check the ip of this proxy.
-proxy_ip = await thread.run_function('CheckIp').result()
+proxy_ip = await thread.run_function('CheckIp')
 
 # Stop the thread.
 await thread.stop()
@@ -23,9 +23,9 @@ Obviously, starting threads manually and calling functions through client is ver
 ```python
 # Run function only if thread is free.
 if not thread.is_running:
-    await thread.run_function('SomeFunction').result()
+    await thread.run_function('SomeFunction')
 
 # Run another function only if thread is free.
 if not thread.is_running:
-    await thread.run_function('SomeAnotherFunction').result()
+    await thread.run_function('SomeAnotherFunction')
 ```
