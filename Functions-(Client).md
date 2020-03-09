@@ -18,7 +18,7 @@ await client.start()
 # Call one function and get the result.
 result = await client.run_function('GoogleSearch', {'Query': 'cats'})
 
-# Output result to console.
+# Output results.
 print(result)
 
 await client.close()
