@@ -47,3 +47,5 @@ try:
 except Exception as error:
     print(error)
 ```
+
+The best way to handle errors would be to specify the ```BasError``` type. All errors associated with the library are inherited from this class. As for functions, exception handling can be done using the ```FunctionError``` type.
