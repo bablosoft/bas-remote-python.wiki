@@ -36,7 +36,8 @@ await client.send('show_database_manager');
 After sending this message, you will see a manager window.
 
 Main difference between ```send_async``` and ```send``` methods can be described by the following points:
-- The ```send_async``` method sends message and waits for response. The ```send``` method does not wait for the result.
-- The ```send_async``` method marks the outgoing message as asynchronous - ```message.async_ = True```
+- The ```send_async``` method marks the outgoing message as asynchronous.
+- The ```send_async``` method sends message and waits for response.
+- The ```send``` method does not wait for the result.
 
 You can find more information on the BAS official web interface documentation [page](https://wiki.bablosoft.com/web-interface/#/).
