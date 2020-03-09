@@ -24,3 +24,17 @@ actual = await client.send_async('get_global_variable', {
 # Print the value.
 print(actual)
 ```
+
+## Just send message
+
+Among other options, you can just send a custom message. For example, if you want to show the database manager window, you can run the following code:
+
+```python
+await client.send('show_database_manager');
+```
+
+After sending this message, you will see a manager window.
+
+Main difference between ```send_async``` and ```send``` Methods can be described by the following points:
+- The ```send_async``` method sends message and waits for response. The ```send``` method does not wait for the result.
+- The ```send_async``` method marks the outgoing message as asynchronous - ```message.async_ = True```
