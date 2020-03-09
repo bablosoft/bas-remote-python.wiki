@@ -36,3 +36,14 @@ result = await asyncio.gather(function1, function2)
 # Output results.
 print(result)
 ```
+
+## Handle errors
+
+You can also wrap your function call to **try/except** block in order to handle possible errors that may be returned byfunction. All function errors contains custom error message returned by your script.
+
+```python
+try:
+    await client.run_function('NotExistingFunction')
+except Exception as error:
+    print(error)
+```
