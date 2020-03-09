@@ -23,3 +23,16 @@ print(result)
 
 await client.close()
 ```
+
+## Parallel function call
+```python
+# Start functions.
+function1 = client.run_function('GoogleSearch', {'Query': 'cats'})
+function2 = client.run_function('GoogleSearch', {'Query': 'dogs'})
+
+# Wait for both functions to finish.
+result = await asyncio.gather(function1, function2)
+
+# Output results.
+print(result)
+```
