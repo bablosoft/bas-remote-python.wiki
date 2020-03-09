@@ -17,3 +17,15 @@ proxy_ip = await thread.run_function('CheckIp').result()
 # Stop the thread.
 await thread.stop()
 ```
+
+Obviously, starting threads manually and calling functions through client is very similar. But in the case of a manual start, you can, for example, wait for the thread to finish working using ```is_running``` property.
+
+```python
+# Run function only if thread is free.
+if not thread.is_running:
+    await thread.run_function('SomeFunction').result()
+
+# Run another function only if thread is free.
+if not thread.is_running:
+    await thread.run_function('SomeAnotherFunction').result()
+```
