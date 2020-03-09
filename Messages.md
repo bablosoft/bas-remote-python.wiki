@@ -40,4 +40,4 @@ Main difference between ```send_async``` and ```send``` methods can be described
 - The ```send_async``` method sends message and waits for response.
 - The ```send``` method does not wait for the result.
 
-You can find more information on the BAS official web interface documentation [page](https://wiki.bablosoft.com/web-interface/#/).
+The use of this methods depends on which message you want to send. You can learn more about it on the BAS official web interface documentation [page](https://wiki.bablosoft.com/web-interface/#/).
