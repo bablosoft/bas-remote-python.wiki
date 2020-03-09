@@ -49,3 +49,22 @@ except Exception as error:
 ```
 
 The best way to handle errors would be to specify the ```BasError``` type. All errors associated with the library are inherited from this class. As for functions, exception handling can be done using the ```FunctionError``` type.
+
+## Function interruption
+
+By calling the ```stop()``` method of a function, you can immediately stop the execution of the function. It can be useful if you want to add timeouts to call your function or you don't want to wait for it to complete.
+
+In the example below, a function is called that takes a very long time, but we stop it after ten seconds of waiting.
+
+```python
+# Run function without await.
+function = client.run_function('GoogleSearch', {'Query': 'cats'})
+
+# Sleep for 10 seconds.
+await asyncio.sleep(10)
+
+# Stop function execution.
+await function.stop()
+```
+
+If you want to wait for the function to complete in this case, it is better to use error handling, since the exception will be thrown when the function is stopped.
