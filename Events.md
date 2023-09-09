@@ -45,10 +45,3 @@ if __name__ == '__main__':
     event_loop = asyncio.get_event_loop()
     event_loop.run_until_complete(main())
 ```
-You can also track message sending using ```client.on('message_sent', callback_function)```:
-```python
-# Add event handler for outgoing messages.
-def callback(message):
-    print(f'Message [{message.type_}]: {message.data}')
-client.on('message_sent', callback)
-```
